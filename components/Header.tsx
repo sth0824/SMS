@@ -9,6 +9,7 @@ const NAV = [
   { href: "/", label: "대시보드" },
   { href: "/equipment", label: "설비판" },
   { href: "/admin", label: "관리" },
+  { href: "/requests", label: "요청" },
 ];
 
 export default function Header({ center }: { center?: ReactNode }) {
