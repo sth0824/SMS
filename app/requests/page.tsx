@@ -98,7 +98,7 @@ export default function RequestsPage() {
         {!isSupabaseConfigured && <SetupBanner />}
         {error && <p className="mb-3 text-sm text-danger">요청 목록을 불러오지 못했습니다.</p>}
         <div className="mb-4 flex items-center justify-between">
-          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">요청 게시판</h1>
+          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">요청함</h1>
           <Button onClick={() => setWriting(true)}>+ 요청 남기기</Button>
         </div>
 

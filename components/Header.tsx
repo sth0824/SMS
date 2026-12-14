@@ -9,7 +9,7 @@ const NAV = [
   { href: "/", label: "대시보드" },
   { href: "/equipment", label: "설비판" },
   { href: "/admin", label: "관리" },
-  { href: "/requests", label: "요청" },
+  { href: "/requests", label: "요청함" },
 ];
 
 export default function Header({ center }: { center?: ReactNode }) {
@@ -22,24 +22,24 @@ export default function Header({ center }: { center?: ReactNode }) {
           {/* 브랜드 */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <SamsungLogo className="text-[17px] sm:text-[19px]" />
-            <span className="hidden h-4 w-px bg-gray-300 sm:block" />
-            <span className="hidden text-sm font-semibold text-gray-700 sm:block">
+            <span className="hidden h-4 w-px bg-gray-300 lg:block" />
+            <span className="hidden text-sm font-semibold text-gray-700 lg:block">
               근태·잔업 관리
             </span>
           </Link>
 
           {/* 가운데 슬롯 (뷰 토글 등) — 데스크탑 전용 */}
-          <div className="hidden flex-1 justify-center sm:flex">{center}</div>
+          <div className="hidden flex-1 justify-center md:flex">{center}</div>
 
           {/* 내비게이션 */}
-          <nav className="ml-auto flex items-center gap-0.5 rounded-full bg-gray-100/80 p-1 shrink-0 sm:ml-0">
+          <nav className="ml-auto flex items-center gap-0.5 rounded-full bg-gray-100/80 p-1 shrink-0 md:ml-0">
             {NAV.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative rounded-full px-3 py-1.5 text-sm font-medium transition ${
+                  className={`relative whitespace-nowrap rounded-full px-2 sm:px-3 py-1.5 text-sm font-medium transition ${
                     active
                       ? "bg-white text-samsung-deep shadow-xs"
                       : "text-gray-500 hover:text-gray-900"
@@ -54,7 +54,7 @@ export default function Header({ center }: { center?: ReactNode }) {
 
         {/* 가운데 슬롯 — 모바일 전용 (메인 바 아래 별도 행) */}
         {center && (
-          <div className="flex justify-center pb-2.5 sm:hidden">{center}</div>
+          <div className="flex justify-center pb-2.5 md:hidden">{center}</div>
         )}
       </div>
     </header>
