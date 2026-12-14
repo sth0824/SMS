@@ -39,6 +39,7 @@ async function fetchRequests(): Promise<Req[]> {
   const { data, error } = await supabase
     .from("requests")
     .select("*, replies:request_replies(id, text, created_at)")
+    .is("deleted_at", null)
     .order("created_at", { ascending: false })
     .order("created_at", { referencedTable: "request_replies", ascending: true });
   if (error) throw error;
@@ -56,6 +57,7 @@ export default function RequestsPage() {
   const [form, setForm] = useState({ kind: "개선", title: "", body: "", author: "" });
   const [reply, setReply] = useState("");
   const [busy, setBusy] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -151,7 +153,7 @@ export default function RequestsPage() {
         </div>
       </Modal>
 
-      <Modal open={!!current} onClose={() => { setOpenId(null); setReply(""); }} title={current?.title}>
+      <Modal open={!!current} onClose={() => { setOpenId(null); setReply(""); setConfirmDelete(false); }} title={current?.title}>
         {current && (
           <>
             <p className="mb-1 text-xs text-gray-400">{current.kind} · {current.author ?? "익명"} · {day(current.created_at)}</p>
@@ -173,6 +175,33 @@ export default function RequestsPage() {
               >
                 등록
               </Button>
+            </div>
+            <div className="mt-4 flex items-center justify-end gap-2 border-t border-gray-100 pt-3">
+              {confirmDelete ? (
+                <>
+                  <span className="mr-auto text-xs text-gray-500">이 요청을 삭제할까요?</span>
+                  <Button size="sm" variant="secondary" onClick={() => setConfirmDelete(false)}>
+                    취소
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="danger"
+                    disabled={busy}
+                    onClick={() =>
+                      write(
+                        supabase.from("requests").update({ deleted_at: new Date().toISOString() }).eq("id", current.id),
+                        () => { setOpenId(null); setReply(""); setConfirmDelete(false); }
+                      )
+                    }
+                  >
+                    삭제
+                  </Button>
+                </>
+              ) : (
+                <Button size="sm" variant="danger" onClick={() => setConfirmDelete(true)}>
+                  삭제
+                </Button>
+              )}
             </div>
           </>
         )}
